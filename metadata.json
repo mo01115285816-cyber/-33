@@ -1,0 +1,10 @@
+{
+  "name": "سكينه 6",
+  "description": "تطبيق سكينة المتكامل للقرآن الكريم، الأذكار، مواقيت الصلاة الدقيقة، وسكينة AI - الملاذ الآمن والباحث الإسلامي للأسئلة الشرعية والفقهية.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

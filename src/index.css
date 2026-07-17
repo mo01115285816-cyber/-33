@@ -1,0 +1,285 @@
+@font-face {
+  font-family: 'KFGQPC Uthman Taha Naskh';
+  src: url('/fonts/KFGQPC_Uthmanic_Script_HAFS_Regular.woff2') format('woff2'),
+       url('/fonts/KFGQPC_Uthmanic_Script_HAFS_Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Sans';
+  src: url('/fonts/thmanyahsans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Text';
+  src: url('/fonts/thmanyahseriftext-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Thmanyah Serif Display';
+  src: url('/fonts/thmanyahserifdisplay-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Thmanyah Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Thmanyah Serif Text", ui-serif, Georgia, serif;
+  --font-display: "Thmanyah Serif Display", ui-serif, Georgia, serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  --top-space: 72px;
+  --side-space: 48px;
+  --bottom-space: 90px;
+
+  /* Sakeenah True Cut-Crystal Optics */
+  --glass-blur: 28px;
+  --glass-saturate: 210%;
+  --glass-border: rgba(43, 26, 16, 0.12); /* 12% Espresso Cut-Line */
+  --glass-ambient: 0 20px 48px -12px rgba(43, 26, 16, 0.18), 0 4px 12px -2px rgba(43, 26, 16, 0.08);
+  --glass-lensing: inset 0 0 0 1.5px rgba(255, 255, 255, 0.95), 
+                   inset 0 4px 24px rgba(255, 255, 255, 0.85),
+                   inset 0 -1px 2px rgba(43, 26, 16, 0.06);
+}
+
+/* 1. UNIVERSAL CUT-CRYSTAL PANEL (For Cards, Modals, Sheets, Drawers, Main Containers) */
+.cut-crystal-panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 252, 251, 0.55) 0%,
+    rgba(243, 238, 230, 0.42) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(98%) brightness(103%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(98%) brightness(103%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-ambient), var(--glass-lensing);
+  transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 2. UNIVERSAL CUT-CRYSTAL CAPSULE / PILL (For Navbar, Header Badges, Page Title Capsules, Audio Player) */
+.cut-crystal-capsule {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 252, 251, 0.65) 0%,
+    rgba(243, 238, 230, 0.48) 100%
+  );
+  backdrop-filter: blur(32px) saturate(220%) contrast(98%) brightness(104%);
+  -webkit-backdrop-filter: blur(32px) saturate(220%) contrast(98%) brightness(104%);
+  border: 1px solid rgba(43, 26, 16, 0.14);
+  box-shadow: 0 18px 42px -10px rgba(43, 26, 16, 0.22),
+              0 4px 12px -2px rgba(43, 26, 16, 0.08),
+              inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+              inset 0 2px 14px rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+}
+
+/* 3. UNIVERSAL CUT-CRYSTAL INPUT & SEARCH BAR (For Search Inputs, Dropdown Selectors, Filter Tabs) */
+.cut-crystal-input {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 252, 251, 0.70) 0%,
+    rgba(248, 245, 240, 0.58) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(43, 26, 16, 0.12);
+  box-shadow: inset 0 2px 6px rgba(43, 26, 16, 0.06),
+              inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+}
+.cut-crystal-input:focus-within {
+  border-color: #deab65;
+  box-shadow: 0 0 0 3px rgba(222, 171, 101, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 1);
+}
+
+/* 4. HIGH-LEGIBILITY SATIN CRYSTAL CARD (For Long Adhkar Counters, Hadith Text, Weather & Prayer Cards) */
+.cut-crystal-satin {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 252, 251, 0.88) 0%,
+    rgba(248, 245, 240, 0.80) 100%
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(43, 26, 16, 0.10);
+  box-shadow: 0 12px 32px -10px rgba(43, 26, 16, 0.12),
+              inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
+              inset 0 4px 16px rgba(255, 255, 255, 0.75);
+  border-radius: 28px;
+}
+
+/* 5. SPECULAR GEMSTONE HIGHLIGHT MASK (For Azkar Category Grid Buttons) */
+.gem-rim-glow {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+}
+.gem-rim-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.0) 60%, rgba(255, 255, 255, 0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.9;
+}
+
+.font-quran {
+  font-family: 'KFGQPC Uthman Taha Naskh', 'Amiri', 'Traditional Arabic', serif !important;
+}
+
+.mushaf-page {
+  width: min(100%, 850px);
+  margin: auto;
+  min-height: 100vh;
+  padding: 70px 45px 90px 45px;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .mushaf-page {
+    padding: 70px 24px 90px 24px;
+  }
+}
+
+#pageContent {
+  text-align: justify;
+  line-height: 2.2;
+  font-size: clamp(2rem, 4vw, 2.4rem);
+  font-family: 'KFGQPC Uthman Taha Naskh', serif !important;
+  direction: rtl;
+  color: inherit;
+}
+
+.ayah {
+  display: inline;
+}
+
+/* Hide all scrollbars globally across the entire app */
+* {
+  -ms-overflow-style: none !important;  /* IE and Edge */
+  scrollbar-width: none !important;  /* Firefox */
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.hero-image {
+  animation: heroZoom 24s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+
+.ring-motion {
+  animation: ringPulse 3.8s ease-in-out infinite;
+}
+
+.progress-motion {
+  animation: progressGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(43, 26, 15, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(43, 26, 15, 0.25));
+  }
+}
+
+@keyframes progressGlow {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Tab transition */
+.tab-content-enter {
+  animation: tabFadeIn 250ms ease-out;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+
+
+
