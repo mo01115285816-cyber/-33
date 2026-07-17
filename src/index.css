@@ -69,105 +69,96 @@
   --side-space: 48px;
   --bottom-space: 90px;
 
-  /* Sakeenah True Cut-Crystal Optics */
-  --glass-blur: 28px;
+  /* Sakeenah Authentic Apple iOS 27 Cut-Crystal Optics */
+  --glass-blur: 26px;
   --glass-saturate: 210%;
-  --glass-border: rgba(43, 26, 16, 0.12); /* 12% Espresso Cut-Line */
-  --glass-ambient: 0 20px 48px -12px rgba(43, 26, 16, 0.18), 0 4px 12px -2px rgba(43, 26, 16, 0.08);
-  --glass-lensing: inset 0 0 0 1.5px rgba(255, 255, 255, 0.95), 
-                   inset 0 4px 24px rgba(255, 255, 255, 0.85),
-                   inset 0 -1px 2px rgba(43, 26, 16, 0.06);
+  --glass-border: rgba(43, 26, 16, 0.09); /* 9% Espresso perimeter cut (NO WHITE BORDER STROKES) */
+  
+  /* Pure Ambient Z-Axis Elevation Shadow */
+  --glass-ambient: 0 16px 36px -12px rgba(43, 26, 16, 0.14), 0 4px 10px -2px rgba(43, 26, 16, 0.06);
+  
+  /* TRUE APPLE SPECULAR HIGHLIGHT: Exactly 1px on TOP EDGE ONLY (inset 0 1px 0 0). 
+     ZERO 360° white rings, ZERO blurry inner fog! */
+  --glass-lensing: inset 0 1px 0 0 rgba(255, 255, 255, 0.90), 
+                   inset 0 -1px 0 0 rgba(43, 26, 16, 0.05);
 }
 
-/* 1. UNIVERSAL CUT-CRYSTAL PANEL (For Cards, Modals, Sheets, Drawers, Main Containers) */
+/* 1. UNIVERSAL CUT-CRYSTAL PANEL (Clean, crisp, no cloudy white borders) */
 .cut-crystal-panel {
   position: relative;
   background: linear-gradient(
     180deg,
-    rgba(253, 252, 251, 0.55) 0%,
-    rgba(243, 238, 230, 0.42) 100%
+    rgba(253, 252, 251, 0.75) 0%,
+    rgba(244, 240, 234, 0.60) 100%
   );
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(98%) brightness(103%);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(98%) brightness(103%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(99%) brightness(102%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) contrast(99%) brightness(102%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-ambient), var(--glass-lensing);
   transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* 2. UNIVERSAL CUT-CRYSTAL CAPSULE / PILL (For Navbar, Header Badges, Page Title Capsules, Audio Player) */
+/* 2. UNIVERSAL CUT-CRYSTAL CAPSULE / PILL (For Navbar, Header Badges, Page Title Capsules) */
 .cut-crystal-capsule {
   position: relative;
   background: linear-gradient(
     180deg,
-    rgba(253, 252, 251, 0.65) 0%,
-    rgba(243, 238, 230, 0.48) 100%
+    rgba(253, 252, 251, 0.82) 0%,
+    rgba(244, 240, 234, 0.68) 100%
   );
-  backdrop-filter: blur(32px) saturate(220%) contrast(98%) brightness(104%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%) contrast(98%) brightness(104%);
-  border: 1px solid rgba(43, 26, 16, 0.14);
-  box-shadow: 0 18px 42px -10px rgba(43, 26, 16, 0.22),
-              0 4px 12px -2px rgba(43, 26, 16, 0.08),
-              inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
-              inset 0 2px 14px rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30px) saturate(220%) contrast(99%) brightness(103%);
+  -webkit-backdrop-filter: blur(30px) saturate(220%) contrast(99%) brightness(103%);
+  border: 1px solid rgba(43, 26, 16, 0.10);
+  /* Notice: inset 0 1px 0 0 (Top only), ZERO white stroke rings around sides/bottom! */
+  box-shadow: 0 16px 36px -10px rgba(43, 26, 16, 0.18),
+              0 4px 10px -2px rgba(43, 26, 16, 0.06),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+              inset 0 -1px 0 0 rgba(43, 26, 16, 0.05);
   border-radius: 9999px;
 }
 
-/* 3. UNIVERSAL CUT-CRYSTAL INPUT & SEARCH BAR (For Search Inputs, Dropdown Selectors, Filter Tabs) */
+/* 3. UNIVERSAL CUT-CRYSTAL INPUT & SEARCH BAR */
 .cut-crystal-input {
   position: relative;
-  background: linear-gradient(
-    180deg,
-    rgba(253, 252, 251, 0.70) 0%,
-    rgba(248, 245, 240, 0.58) 100%
-  );
+  background: rgba(253, 252, 251, 0.85);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(43, 26, 16, 0.12);
-  box-shadow: inset 0 2px 6px rgba(43, 26, 16, 0.06),
-              inset 0 0 0 1px rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 2px 4px rgba(43, 26, 16, 0.05),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.90);
   border-radius: 9999px;
   transition: all 0.25s ease;
 }
 .cut-crystal-input:focus-within {
   border-color: #deab65;
-  box-shadow: 0 0 0 3px rgba(222, 171, 101, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 1);
+  box-shadow: 0 0 0 3px rgba(222, 171, 101, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
-/* 4. HIGH-LEGIBILITY SATIN CRYSTAL CARD (For Long Adhkar Counters, Hadith Text, Weather & Prayer Cards) */
+/* 4. HIGH-LEGIBILITY SATIN CRYSTAL CARD */
 .cut-crystal-satin {
   position: relative;
   background: linear-gradient(
     180deg,
-    rgba(253, 252, 251, 0.88) 0%,
-    rgba(248, 245, 240, 0.80) 100%
+    rgba(253, 252, 251, 0.93) 0%,
+    rgba(248, 245, 240, 0.86) 100%
   );
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(43, 26, 16, 0.10);
-  box-shadow: 0 12px 32px -10px rgba(43, 26, 16, 0.12),
-              inset 0 0 0 1.5px rgba(255, 255, 255, 0.95),
-              inset 0 4px 16px rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(43, 26, 16, 0.08);
+  box-shadow: 0 10px 28px -10px rgba(43, 26, 16, 0.10),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
   border-radius: 28px;
 }
 
-/* 5. SPECULAR GEMSTONE HIGHLIGHT MASK (For Azkar Category Grid Buttons) */
+/* 5. CLEAN GEMSTONE HIGHLIGHT (For Azkar Category Grid Buttons) */
+/* Replaced muddy ::after mask with crisp top-edge highlight and superellipse curve */
 .gem-rim-glow {
   position: relative;
-  border-radius: 28px;
-  overflow: hidden;
-}
-.gem-rim-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.20) 40%, rgba(255, 255, 255, 0.0) 60%, rgba(255, 255, 255, 0.45) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.9;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 8px 24px -6px rgba(43, 26, 16, 0.18),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.90),
+              inset 0 -1px 0 0 rgba(0, 0, 0, 0.08) !important;
 }
 
 .font-quran {
